@@ -1,0 +1,89 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "userName": "Admin User",
+      "email": "admin@lms.com",
+      "password": "Admin123",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "userName": "John Doe",
+      "email": "john@example.com",
+      "password": "User1234",
+      "role": "user"
+    }
+  ],
+  "courses": [
+    {
+      "id": "1",
+      "courseName": "Complete Angular Development Course for Beginners",
+      "duration": 40,
+      "description": "Learn Angular from scratch with hands-on projects. This comprehensive course covers components, services, routing, forms, HTTP client, RxJS, and much more. Perfect for beginners and intermediate developers.",
+      "technology": "Angular",
+      "launchUrl": "https://angular.dev",
+      "approvalStatus": "approved",
+      "approvals": {
+        "lead": {
+          "approved": true,
+          "approvedBy": "Lead Developer",
+          "approvedDate": "2026-01-10T10:00:00Z"
+        },
+        "admin": {
+          "approved": true,
+          "approvedBy": "Admin User",
+          "approvedDate": "2026-01-11T14:30:00Z"
+        }
+      },
+      "createdBy": 1,
+      "createdDate": "2026-01-10T08:00:00Z"
+    },
+    {
+      "id": "78cb",
+      "courseName": "Python Programming Fundamentals and Advanced Concepts Complete Guide",
+      "duration": 45,
+      "description": "Comprehensive Python course covering basics to advanced topics including OOP, decorators, generators, context managers, async programming, and popular frameworks like Django and Flask. Includes data structures and algorithms.",
+      "technology": "Python",
+      "launchUrl": "https://docs.python.org/3/tutorial/index.html",
+      "createdBy": "1",
+      "approvalStatus": "approved",
+      "approvals": {
+        "lead": {
+          "approved": true,
+          "approvedBy": "Admin User",
+          "approvedDate": "2026-01-12T14:43:31.331Z"
+        },
+        "admin": {
+          "approved": true,
+          "approvedBy": "Admin User",
+          "approvedDate": "2026-01-12T14:43:33.580Z"
+        }
+      },
+      "createdDate": "2026-01-12T14:38:07.780Z"
+    },
+    {
+      "id": "c6db",
+      "courseName": "Master React Development with Modern Hooks and State Management",
+      "duration": 35,
+      "description": "Deep dive into React development covering hooks, context API, Redux, performance optimization, and best practices. Build real-world applications with modern React patterns and learn to create scalable applications.",
+      "technology": "React",
+      "launchUrl": "https://react.dev/",
+      "createdBy": "1",
+      "approvalStatus": "approved",
+      "approvals": {
+        "lead": {
+          "approved": true,
+          "approvedBy": "Admin User",
+          "approvedDate": "2026-01-12T14:58:20.084Z"
+        },
+        "admin": {
+          "approved": true,
+          "approvedBy": "Admin User",
+          "approvedDate": "2026-01-12T14:58:22.237Z"
+        }
+      },
+      "createdDate": "2026-01-12T14:58:08.133Z"
+    }
+  ]
+}
