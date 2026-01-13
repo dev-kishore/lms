@@ -1,0 +1,229 @@
+<div class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-5xl mx-auto">
+    @if (loading) {
+      <div class="flex justify-center items-center py-12">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+      </div>
+    } @else if (course) {
+      <div class="mb-6">
+        <a routerLink="/admin/courses" class="text-indigo-600 hover:text-indigo-700 flex items-center">
+          <svg class="h-5 w-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Back to Courses
+        </a>
+      </div>
+
+      @if (errorMessage) {
+        <div class="mb-6 rounded-md bg-red-50 p-4">
+          <div class="flex">
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-red-800">{{ errorMessage }}</h3>
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (successMessage) {
+        <div class="mb-6 rounded-md bg-green-50 p-4">
+          <div class="flex">
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-green-800">{{ successMessage }}</h3>
+            </div>
+          </div>
+        </div>
+      }
+
+      <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ course.courseName }}</h1>
+        <div class="flex items-center gap-4 mb-6">
+          <span class="px-3 py-1 text-sm font-semibold rounded-full bg-indigo-100 text-indigo-800">
+            {{ course.technology }}
+          </span>
+          <span class="text-sm text-gray-500">{{ course.duration }} hours</span>
+        </div>
+
+        <div class="mb-6">
+          <h2 class="text-lg font-semibold text-gray-900 mb-2">Description</h2>
+          <p class="text-gray-700">{{ course.description }}</p>
+        </div>
+
+        <div class="mb-6">
+          <h2 class="text-lg font-semibold text-gray-900 mb-2">Launch URL</h2>
+          <a [href]="course.launchUrl" target="_blank" class="text-indigo-600 hover:text-indigo-700 underline">
+            {{ course.launchUrl }}
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-lg p-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Approval Flow</h2>
+
+        <div class="relative">
+          <div class="absolute left-8 top-0 h-full w-0.5 bg-gray-200" aria-hidden="true"></div>
+
+          <div class="relative flex items-start mb-8">
+            <div class="flex-shrink-0">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center text-white text-xl font-bold"
+                   [class.bg-green-500]="getApprovalStep() >= 1"
+                   [class.bg-gray-300]="getApprovalStep() < 1">
+                1
+              </div>
+            </div>
+            <div class="ml-6 flex-1">
+              <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  Course Submitted
+                </h3>
+                <p class="text-sm text-gray-600 mb-3">
+                  Course has been submitted and awaiting lead approval
+                </p>
+                @if (course.approvals.lead.approved) {
+                  <div class="flex items-center text-green-600">
+                    <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                    </svg>
+                    <span class="text-sm font-medium">Completed</span>
+                  </div>
+                } @else {
+                  <div class="flex items-center text-yellow-600">
+                    <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                    </svg>
+                    <span class="text-sm font-medium">Current Step</span>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="relative flex items-start mb-8">
+            <div class="flex-shrink-0">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center text-white text-xl font-bold"
+                   [class.bg-green-500]="getApprovalStep() >= 2"
+                   [class.bg-yellow-500]="getApprovalStep() === 2"
+                   [class.bg-gray-300]="getApprovalStep() < 2">
+                2
+              </div>
+            </div>
+            <div class="ml-6 flex-1">
+              <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  Lead Approval
+                </h3>
+                <p class="text-sm text-gray-600 mb-3">
+                  Course is reviewed and approved by the team lead
+                </p>
+                @if (course.approvals.lead.approved) {
+                  <div class="space-y-2">
+                    <div class="flex items-center text-green-600">
+                      <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                      </svg>
+                      <span class="text-sm font-medium">Approved</span>
+                    </div>
+                    <p class="text-xs text-gray-600">
+                      Approved by: {{ course.approvals.lead.approvedBy }}<br>
+                      Date: {{ course.approvals.lead.approvedDate | date: 'medium' }}
+                    </p>
+                  </div>
+                } @else if (course.approvalStatus === 'pending-lead') {
+                  <div class="flex items-center text-yellow-600">
+                    <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                    </svg>
+                    <span class="text-sm font-medium">Pending</span>
+                  </div>
+                  @if (canApprove()) {
+                    <button
+                      (click)="approveByLead()"
+                      [disabled]="isProcessing"
+                      class="mt-3 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 disabled:bg-green-400 disabled:cursor-not-allowed transition-colors duration-200"
+                    >
+                      Approve as Lead
+                    </button>
+                  }
+                } @else {
+                  <div class="flex items-center text-gray-400">
+                    <span class="text-sm font-medium">Not yet reached</span>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="relative flex items-start">
+            <div class="flex-shrink-0">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center text-white text-xl font-bold"
+                   [class.bg-green-500]="getApprovalStep() >= 3"
+                   [class.bg-yellow-500]="getApprovalStep() === 3"
+                   [class.bg-gray-300]="getApprovalStep() < 3">
+                3
+              </div>
+            </div>
+            <div class="ml-6 flex-1">
+              <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  Admin Approval
+                </h3>
+                <p class="text-sm text-gray-600 mb-3">
+                  Final approval by admin. Course will be published after this step.
+                </p>
+                @if (course.approvals.admin.approved) {
+                  <div class="space-y-2">
+                    <div class="flex items-center text-green-600">
+                      <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                      </svg>
+                      <span class="text-sm font-medium">Approved - Course Published!</span>
+                    </div>
+                    <p class="text-xs text-gray-600">
+                      Approved by: {{ course.approvals.admin.approvedBy }}<br>
+                      Date: {{ course.approvals.admin.approvedDate | date: 'medium' }}
+                    </p>
+                  </div>
+                } @else if (course.approvalStatus === 'pending-admin') {
+                  <div class="flex items-center text-yellow-600">
+                    <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                    </svg>
+                    <span class="text-sm font-medium">Pending</span>
+                  </div>
+                  @if (canApprove()) {
+                    <button
+                      (click)="approveByAdmin()"
+                      [disabled]="isProcessing"
+                      class="mt-3 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 disabled:bg-green-400 disabled:cursor-not-allowed transition-colors duration-200"
+                    >
+                      Approve as Admin
+                    </button>
+                  }
+                } @else {
+                  <div class="flex items-center text-gray-400">
+                    <span class="text-sm font-medium">Not yet reached</span>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        @if (canApprove() && course.approvalStatus !== 'approved') {
+          <div class="mt-8 pt-6 border-t border-gray-200">
+            <button
+              (click)="rejectCourse()"
+              [disabled]="isProcessing"
+              class="px-6 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 disabled:bg-red-400 disabled:cursor-not-allowed transition-colors duration-200"
+            >
+              Reject Course
+            </button>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="bg-white rounded-lg shadow-lg p-12 text-center">
+        <p class="text-gray-500 text-lg">Course not found</p>
+      </div>
+    }
+  </div>
+</div>

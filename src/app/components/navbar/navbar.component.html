@@ -1,0 +1,132 @@
+<nav class="bg-indigo-600 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <div class="flex items-center">
+        <a routerLink="/" class="flex items-center">
+          <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span class="ml-2 text-xl font-bold text-white">LMS</span>
+        </a>
+      </div>
+
+      @if (currentUser$ | async; as user) {
+        <div class="hidden md:flex items-center space-x-4">
+          <a routerLink="/courses" routerLinkActive="bg-indigo-700" class="text-white hover:bg-indigo-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">
+            Courses
+          </a>
+          
+          @if (isAdmin(user)) {
+            <a routerLink="/admin/courses" routerLinkActive="bg-indigo-700" class="text-white hover:bg-indigo-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">
+              Manage Courses
+            </a>
+            <a routerLink="/admin/add-course" routerLinkActive="bg-indigo-700" class="text-white hover:bg-indigo-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">
+              Add Course
+            </a>
+          }
+
+          <div class="flex items-center space-x-3">
+            <span class="text-white text-sm">{{ user.userName }}</span>
+            @if (isAdmin(user)) {
+              <span class="px-2 py-1 text-xs font-semibold rounded-full bg-yellow-400 text-yellow-900">
+                Admin
+              </span>
+            }
+            <button
+              (click)="logout()"
+              class="bg-indigo-800 hover:bg-indigo-900 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <div class="md:hidden flex items-center">
+          <button
+            (click)="toggleMobileMenu()"
+            class="text-white hover:text-gray-200 focus:outline-none focus:text-gray-200"
+          >
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              @if (mobileMenuOpen) {
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              } @else {
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              }
+            </svg>
+          </button>
+        </div>
+      } @else {
+        <div class="hidden md:flex items-center space-x-4">
+          <a routerLink="/login" routerLinkActive="bg-indigo-700" class="text-white hover:bg-indigo-700 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">
+            Login
+          </a>
+          <a routerLink="/register" class="bg-white text-indigo-600 hover:bg-gray-100 px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200">
+            Register
+          </a>
+        </div>
+
+        <div class="md:hidden flex items-center">
+          <button
+            (click)="toggleMobileMenu()"
+            class="text-white hover:text-gray-200 focus:outline-none focus:text-gray-200"
+          >
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              @if (mobileMenuOpen) {
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              } @else {
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              }
+            </svg>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (mobileMenuOpen) {
+    <div class="md:hidden bg-indigo-700">
+      @if (currentUser$ | async; as user) {
+        <div class="px-2 pt-2 pb-3 space-y-1">
+          <a routerLink="/courses" (click)="closeMobileMenu()" routerLinkActive="bg-indigo-800" class="block text-white hover:bg-indigo-800 px-3 py-2 rounded-md text-base font-medium">
+            Courses
+          </a>
+          
+          @if (isAdmin(user)) {
+            <a routerLink="/admin/courses" (click)="closeMobileMenu()" routerLinkActive="bg-indigo-800" class="block text-white hover:bg-indigo-800 px-3 py-2 rounded-md text-base font-medium">
+              Manage Courses
+            </a>
+            <a routerLink="/admin/add-course" (click)="closeMobileMenu()" routerLinkActive="bg-indigo-800" class="block text-white hover:bg-indigo-800 px-3 py-2 rounded-md text-base font-medium">
+              Add Course
+            </a>
+          }
+
+          <div class="pt-4 pb-3 border-t border-indigo-600">
+            <div class="px-3 mb-3">
+              <div class="text-white text-base font-medium">{{ user.userName }}</div>
+              @if (isAdmin(user)) {
+                <span class="inline-block mt-1 px-2 py-1 text-xs font-semibold rounded-full bg-yellow-400 text-yellow-900">
+                  Admin
+                </span>
+              }
+            </div>
+            <button
+              (click)="logout(); closeMobileMenu()"
+              class="block w-full text-left text-white hover:bg-indigo-800 px-3 py-2 rounded-md text-base font-medium"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="px-2 pt-2 pb-3 space-y-1">
+          <a routerLink="/login" (click)="closeMobileMenu()" routerLinkActive="bg-indigo-800" class="block text-white hover:bg-indigo-800 px-3 py-2 rounded-md text-base font-medium">
+            Login
+          </a>
+          <a routerLink="/register" (click)="closeMobileMenu()" class="block text-white hover:bg-indigo-800 px-3 py-2 rounded-md text-base font-medium">
+            Register
+          </a>
+        </div>
+      }
+    </div>
+  }
+</nav>

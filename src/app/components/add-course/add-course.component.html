@@ -1,0 +1,155 @@
+<div class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mx-auto">
+    <div class="bg-white rounded-lg shadow-lg p-6 sm:p-8">
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Add New Course</h1>
+        <p class="mt-2 text-sm text-gray-600">All fields are mandatory. Course will require approval before being published.</p>
+      </div>
+
+      @if (errorMessage) {
+        <div class="mb-6 rounded-md bg-red-50 p-4">
+          <div class="flex">
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-red-800">{{ errorMessage }}</h3>
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (successMessage) {
+        <div class="mb-6 rounded-md bg-green-50 p-4">
+          <div class="flex">
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-green-800">{{ successMessage }}</h3>
+            </div>
+          </div>
+        </div>
+      }
+
+      <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        <div>
+          <label for="courseName" class="block text-sm font-medium text-gray-700">
+            Course Name <span class="text-red-500">*</span>
+          </label>
+          <input
+            id="courseName"
+            type="text"
+            formControlName="courseName"
+            class="mt-1 block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            [class.border-red-500]="isFieldInvalid('courseName')"
+            [class.border-gray-300]="!isFieldInvalid('courseName')"
+            placeholder="Enter course name (minimum 20 characters)"
+          />
+          <div class="flex justify-between items-center mt-1">
+            @if (isFieldInvalid('courseName')) {
+              <p class="text-sm text-red-600">{{ getErrorMessage('courseName') }}</p>
+            } @else {
+              <p class="text-xs text-gray-500">Minimum 20 characters</p>
+            }
+            <span class="text-xs text-gray-500">{{ getCharacterCount('courseName') }}/20</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="technology" class="block text-sm font-medium text-gray-700">
+            Technology <span class="text-red-500">*</span>
+          </label>
+          <input
+            id="technology"
+            type="text"
+            formControlName="technology"
+            class="mt-1 block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            [class.border-red-500]="isFieldInvalid('technology')"
+            [class.border-gray-300]="!isFieldInvalid('technology')"
+            placeholder="e.g., Angular, React, Python"
+          />
+          @if (isFieldInvalid('technology')) {
+            <p class="mt-1 text-sm text-red-600">{{ getErrorMessage('technology') }}</p>
+          }
+        </div>
+
+        <div>
+          <label for="duration" class="block text-sm font-medium text-gray-700">
+            Course Duration (hours) <span class="text-red-500">*</span>
+          </label>
+          <input
+            id="duration"
+            type="number"
+            formControlName="duration"
+            class="mt-1 block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            [class.border-red-500]="isFieldInvalid('duration')"
+            [class.border-gray-300]="!isFieldInvalid('duration')"
+            placeholder="Enter duration in hours"
+            min="1"
+          />
+          @if (isFieldInvalid('duration')) {
+            <p class="mt-1 text-sm text-red-600">{{ getErrorMessage('duration') }}</p>
+          }
+          <p class="mt-1 text-xs text-gray-500">Must be numeric</p>
+        </div>
+
+        <div>
+          <label for="description" class="block text-sm font-medium text-gray-700">
+            Course Description <span class="text-red-500">*</span>
+          </label>
+          <textarea
+            id="description"
+            formControlName="description"
+            rows="5"
+            class="mt-1 block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            [class.border-red-500]="isFieldInvalid('description')"
+            [class.border-gray-300]="!isFieldInvalid('description')"
+            placeholder="Enter detailed course description (minimum 100 characters)"
+          ></textarea>
+          <div class="flex justify-between items-center mt-1">
+            @if (isFieldInvalid('description')) {
+              <p class="text-sm text-red-600">{{ getErrorMessage('description') }}</p>
+            } @else {
+              <p class="text-xs text-gray-500">Minimum 100 characters</p>
+            }
+            <span class="text-xs text-gray-500">{{ getCharacterCount('description') }}/100</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="launchUrl" class="block text-sm font-medium text-gray-700">
+            Launch URL <span class="text-red-500">*</span>
+          </label>
+          <input
+            id="launchUrl"
+            type="url"
+            formControlName="launchUrl"
+            class="mt-1 block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            [class.border-red-500]="isFieldInvalid('launchUrl')"
+            [class.border-gray-300]="!isFieldInvalid('launchUrl')"
+            placeholder="https://example.com/course"
+          />
+          @if (isFieldInvalid('launchUrl')) {
+            <p class="mt-1 text-sm text-red-600">{{ getErrorMessage('launchUrl') }}</p>
+          }
+        </div>
+
+        <div class="flex gap-4 pt-6">
+          <button
+            type="submit"
+            [disabled]="isSubmitting"
+            class="flex-1 py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400 disabled:cursor-not-allowed transition-colors duration-200"
+          >
+            @if (isSubmitting) {
+              <span>Submitting...</span>
+            } @else {
+              <span>Submit Course</span>
+            }
+          </button>
+          <button
+            type="button"
+            (click)="courseForm.reset()"
+            class="flex-1 py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
+          >
+            Reset
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
